@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --color-dark: #0e0f17;
+  --color-light: #f6f5f0;
+  --color-accent: #e84e2d;
+  --color-accent-hover: #d14022;
+  --color-card-border: #e0e6ed;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+}

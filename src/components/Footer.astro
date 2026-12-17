@@ -1,0 +1,43 @@
+---
+import { footerNavLinks, SITE_META } from '../data/landing';
+import { withBase } from '../utils/url';
+---
+
+<footer class="bg-[#0e0f17] border-t border-white/10 py-6">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+    <div class="text-[#9ca3af] order-2 md:order-1">
+      © 2026 Наталия Макарова
+    </div>
+
+    <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 order-1 md:order-2" aria-label="Навигация в подвале">
+      {
+        footerNavLinks.map((item) => (
+          <a
+            href={withBase(item.href)}
+            class="text-white/85 hover:text-[#e84e2d] transition-colors"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={SITE_META.telegramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-white/85 hover:text-[#e84e2d] transition-colors"
+      >
+        Telegram-канал MyDevRel
+      </a>
+    </nav>
+
+    <div class="order-3">
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 text-white/85 hover:text-[#e84e2d] transition-colors font-medium"
+      >
+        <span>Наверх</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+</footer>

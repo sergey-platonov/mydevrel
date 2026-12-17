@@ -1,0 +1,129 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_META } from '../../data/landing';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${post.data.title} — Блог ${SITE_META.author}`}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={post.data.pubDate.toISOString()}
+  tags={post.data.tags}
+>
+  <!-- Dark Article Header -->
+  <header class="bg-[#0e0f17] pt-12 pb-14 sm:pt-16 sm:pb-16 border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a
+        href={withBase('/blog')}
+        class="inline-flex items-center gap-2 text-sm font-semibold text-white/75 hover:text-[#e84e2d] transition-colors mb-8"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Все статьи</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-3 text-sm text-[#9ca3af] mb-4">
+        <time datetime={post.data.pubDate.toISOString()}>
+          {dateFormatter.format(post.data.pubDate)}
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>{SITE_META.author}</span>
+      </div>
+
+      <h1 class="text-white text-3xl sm:text-4xl font-extrabold leading-[1.2] tracking-tight mb-5">
+        {post.data.title}
+      </h1>
+
+      <p class="text-[#d1d5db] text-base sm:text-lg leading-relaxed mb-6">
+        {post.data.description}
+      </p>
+
+      {
+        post.data.tags.length > 0 && (
+          <ul class="flex flex-wrap gap-2" aria-label="Теги статьи">
+            {post.data.tags.map((tag) => (
+              <li class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/85 text-xs font-medium">
+                #{tag}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </header>
+
+  <!-- Light Article Content -->
+  <section class="bg-[#f6f5f0] py-14 sm:py-16 lg:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <article class="bg-white rounded-[12px] border border-[#e0e6ed] p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div
+          class="prose prose-base sm:prose-lg max-w-none
+            prose-headings:text-[#0e0f17] prose-headings:font-bold prose-headings:tracking-tight
+            prose-p:text-[#0e0f17]/85 prose-p:leading-relaxed
+            prose-strong:text-[#0e0f17] prose-strong:font-semibold
+            prose-a:text-[#e84e2d] prose-a:no-underline hover:prose-a:underline hover:prose-a:text-[#d14022]
+            prose-blockquote:border-l-[#e84e2d] prose-blockquote:bg-[#f6f5f0] prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-lg prose-blockquote:text-[#0e0f17]/90 prose-blockquote:not-italic
+            prose-li:text-[#0e0f17]/85 prose-li:marker:text-[#e84e2d]
+            prose-code:text-[#0e0f17] prose-code:bg-[#f6f5f0] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
+            prose-hr:border-[#e0e6ed]"
+        >
+          <Content />
+        </div>
+      </article>
+
+      <!-- Bottom Author & CTA Card -->
+      <div class="mt-10 bg-white rounded-[12px] border border-[#e0e6ed] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[1.4px] text-[#e84e2d] mb-1">
+            Об авторе
+          </p>
+          <p class="text-[#0e0f17] font-bold text-lg mb-1">
+            {SITE_META.author}
+          </p>
+          <p class="text-[#6b7280] text-sm leading-relaxed max-w-md">
+            Независимый эксперт по DevRel, TechPR и технологическому маркетингу. Помогаю IT-компаниям выстраивать доверие разработчиков.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href={withBase('/#contact')}
+            class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#e84e2d] hover:bg-[#d14022] text-white text-sm font-semibold transition-colors"
+          >
+            Обсудить задачу
+          </a>
+          <a
+            href={withBase('/blog')}
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-[#e0e6ed] bg-white hover:bg-[#f6f5f0] text-[#0e0f17] text-sm font-semibold transition-colors"
+          >
+            Все статьи
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

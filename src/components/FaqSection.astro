@@ -1,0 +1,25 @@
+---
+import { faqs } from '../data/landing';
+import FaqAccordion from './FaqAccordion.vue';
+---
+
+<section id="faq" class="bg-[#0e0f17] py-20 lg:py-24 scroll-mt-[70px]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <!-- Left Sticky Heading -->
+      <div class="lg:col-span-4 lg:sticky lg:top-24">
+        <h2 class="text-white text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+          Частые вопросы
+        </h2>
+        <p class="text-[#9ca3af] text-base leading-relaxed">
+          Собрала ответы на вопросы, которые чаще всего возникают перед стартом работы. Если вашего нет в списке — напишите мне напрямую, обсудим задачу.
+        </p>
+      </div>
+
+      <!-- Right Accordion Island -->
+      <div class="lg:col-span-8">
+        <FaqAccordion client:visible items={faqs} />
+      </div>
+    </div>
+  </div>
+</section>

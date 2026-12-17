@@ -1,0 +1,51 @@
+---
+import { cases } from '../data/landing';
+---
+
+<section id="cases" class="bg-[#0e0f17] py-24 lg:py-28 scroll-mt-[70px]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16 lg:mb-24">
+      <h2 class="text-white text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+        Кейсы
+      </h2>
+      <p class="text-[#d1d5db] text-base sm:text-lg leading-relaxed">
+        Проекты, в которых я выстраивала DevRel с нуля, продвигала AI-продукты и развивала инженерные сообщества.
+      </p>
+    </div>
+
+    <!-- Staggered Alternating Timeline -->
+    <div class="space-y-10 lg:space-y-14">
+      {
+        cases.map((item, index) => (
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <article
+              class:list={[
+                'relative rounded-xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 lg:col-span-6 overflow-hidden',
+                index % 2 === 0 ? 'lg:col-start-1' : 'lg:col-start-7',
+              ]}
+            >
+              <span
+                aria-hidden="true"
+                class="pointer-events-none select-none absolute top-3 right-5 text-6xl sm:text-7xl font-extrabold text-white/15 leading-none"
+              >
+                {item.num}
+              </span>
+
+              <div class="relative z-10 pr-12">
+                <h3 class="text-white text-xl sm:text-2xl font-bold leading-snug mb-3">
+                  {item.title}
+                </h3>
+                <p class="text-[#9ca3af] italic text-sm sm:text-base mb-3 leading-relaxed">
+                  {item.lead}
+                </p>
+                <p class="text-[#d1d5db] text-sm sm:text-base leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            </article>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+---
+import { metrics, SITE_META } from '../data/landing';
+import { withBase } from '../utils/url';
+---
+
+<section class="bg-[#0e0f17] pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Content -->
+      <div class="lg:col-span-7">
+        <p class="text-[#e84e2d] text-sm font-medium uppercase tracking-[1.8px] mb-5">
+          DEVREL · TECHPR · DEVELOPER MARKETING
+        </p>
+        <h1 class="text-white text-[34px] sm:text-[40px] lg:text-[44px] font-extrabold leading-[1.15] tracking-tight mb-6">
+          Помогаю IT-продуктам завоевать доверие разработчиков
+        </h1>
+        <p class="text-[#d1d5db] text-base sm:text-lg leading-relaxed max-w-2xl mb-9">
+          От стратегии и запуска DevRel-команды с нуля до продвижения AI-продуктов, Open Source и развития инженерных сообществ. Работаю со стартапами и крупным бизнесом.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#e84e2d] hover:bg-[#d14022] text-white text-sm sm:text-base font-semibold transition-colors"
+          >
+            Обсудить задачу
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Portrait Frame -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="w-full max-w-[402px] aspect-[402/394] rounded-[13px] bg-[#1c1e2a] border border-white/10 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+          <!-- Fallback card underneath portrait -->
+          <div class="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-2xl font-bold mb-4">
+            НМ
+          </div>
+          <p class="text-[#9ca3af] text-sm">{SITE_META.author}</p>
+          {
+            SITE_META.heroPortraitUrl && (
+              <img
+                src={withBase(SITE_META.heroPortraitUrl)}
+                alt={SITE_META.author}
+                width="400"
+                height="400"
+                decoding="async"
+                fetchpriority="high"
+                onerror="this.style.display='none'"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Divider -->
+    <div class="h-px bg-white/25 my-12 lg:my-14"></div>
+
+    <!-- 3-Column Metrics Strip -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {
+        metrics.map((metric) => (
+          <div>
+            <div class="text-white text-2xl font-extrabold leading-snug">
+              {metric.title}
+            </div>
+            <div class="text-[#9ca3af] text-sm mt-1">
+              {metric.subtitle}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

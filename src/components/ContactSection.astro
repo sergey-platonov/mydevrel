@@ -1,0 +1,18 @@
+---
+import ContactForm from './ContactForm.vue';
+---
+
+<section id="contact" class="bg-[#f6f5f0] py-20 lg:py-24 scroll-mt-[70px]">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-[#0e0f17] text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+        Обсудим вашу задачу
+      </h2>
+      <p class="text-[#6b7280] text-base sm:text-lg leading-relaxed">
+        Оставьте контакты и пару строк о проекте — я свяжусь с вами в течение рабочего дня, чтобы договориться о вводном созвоне.
+      </p>
+    </div>
+
+    <ContactForm client:visible />
+  </div>
+</section>

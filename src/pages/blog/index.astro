@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_META } from '../../data/landing';
+import { withBase } from '../../utils/url';
+
+const posts = (
+  await getCollection('blog', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`Блог — ${SITE_META.defaultTitle}`}
+  description="Статьи и заметки о стратегии DevRel, TechPR, продвижении AI-продуктов, Open Source и развитии инженерных сообществ."
+>
+  <!-- Dark Blog Header -->
+  <section class="bg-[#0e0f17] pt-14 pb-16 sm:pt-16 sm:pb-20 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-[#e84e2d] text-sm font-medium uppercase tracking-[1.8px] mb-4">
+          БЛОГ · DEVREL &amp; TECHPR
+        </p>
+        <h1 class="text-white text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.15] tracking-tight mb-5">
+          Заметки о DevRel, TechPR и инженерных сообществах
+        </h1>
+        <p class="text-[#d1d5db] text-base sm:text-lg leading-relaxed">
+          Практика запуска DevRel с нуля, работа с техническими аудиториями, вывод продуктов в Open Source и продвижение AI-инструментов для разработчиков.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Light Blog Feed -->
+  <section class="bg-[#f6f5f0] py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {
+        posts.length === 0 ? (
+          <div class="bg-white rounded-[12px] border border-[#e0e6ed] p-10 text-center">
+            <p class="text-[#0e0f17] text-lg font-semibold mb-2">
+              Статьи скоро появятся
+            </p>
+            <p class="text-[#6b7280] text-sm">
+              Пока можно почитать свежие заметки в{' '}
+              <a
+                href={SITE_META.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#e84e2d] hover:text-[#d14022] underline underline-offset-2 font-medium"
+              >
+                Telegram-канале MyDevRel
+              </a>.
+            </p>
+          </div>
+        ) : (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
+            {posts.map((post) => (
+              <article class="group bg-white rounded-[12px] border border-[#e0e6ed] p-7 sm:p-8 shadow-sm hover:border-[#e84e2d]/40 hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#6b7280] mb-4">
+                    <time datetime={post.data.pubDate.toISOString()}>
+                      {dateFormatter.format(post.data.pubDate)}
+                    </time>
+                    {post.data.draft && (
+                      <span class="px-2 py-0.5 rounded-full bg-[#e84e2d]/10 text-[#e84e2d] font-semibold text-xs">
+                        Черновик
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 class="text-[#0e0f17] text-xl sm:text-2xl font-bold leading-snug mb-3 group-hover:text-[#e84e2d] transition-colors">
+                    <a href={withBase(`/blog/${post.id}`)} class="focus:outline-none">
+                      {post.data.title}
+                    </a>
+                  </h2>
+
+                  <p class="text-[#0e0f17]/80 text-sm sm:text-base leading-relaxed mb-6">
+                    {post.data.description}
+                  </p>
+                </div>
+
+                <div>
+                  {post.data.tags.length > 0 && (
+                    <ul class="flex flex-wrap gap-2 mb-6" aria-label="Теги">
+                      {post.data.tags.map((tag) => (
+                        <li class="px-3 py-1 rounded-full bg-[#f6f5f0] border border-[#e0e6ed] text-[#0e0f17]/80 text-xs font-medium">
+                          #{tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <a
+                    href={withBase(`/blog/${post.id}`)}
+                    class="inline-flex items-center gap-2 text-sm font-semibold text-[#e84e2d] hover:text-[#d14022] transition-colors"
+                  >
+                    <span>Читать статью</span>
+                    <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )
+      }
+
+      <!-- Bottom CTA -->
+      <div class="mt-14 bg-[#0e0f17] rounded-xl border border-white/10 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <h2 class="text-white text-xl sm:text-2xl font-bold mb-2">
+            Больше практики — в Telegram-канале MyDevRel
+          </h2>
+          <p class="text-[#9ca3af] text-sm sm:text-base leading-relaxed">
+            Короткие разборы кейсов, заметки с конференций и дискуссии о DevRel, TechPR и AI-продуктах.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href={SITE_META.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#e84e2d] hover:bg-[#d14022] text-white text-sm font-semibold transition-colors"
+          >
+            Открыть канал
+          </a>
+          <a
+            href={withBase('/#contact')}
+            class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white text-[#0e0f17] hover:bg-[#f6f5f0] text-sm font-semibold transition-colors"
+          >
+            Обсудить задачу
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../data/landing';
+import { HOME_URL, withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title={`Страница не найдена — ${SITE_META.defaultTitle}`}
+  description="Запрошенная страница не найдена."
+>
+  <section class="bg-[#0e0f17] py-24 sm:py-32">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-[#e84e2d] text-sm font-semibold uppercase tracking-[2px] mb-4">
+        Ошибка 404
+      </p>
+      <h1 class="text-white text-3xl sm:text-5xl font-extrabold tracking-tight mb-5">
+        Страница не найдена
+      </h1>
+      <p class="text-[#d1d5db] text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10">
+        Возможно, ссылка устарела или страница переехала. Вернитесь на главную или загляните в блог.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={HOME_URL}
+          class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#e84e2d] hover:bg-[#d14022] text-white text-sm sm:text-base font-semibold transition-colors"
+        >
+          На главную
+        </a>
+        <a
+          href={withBase('/blog')}
+          class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm sm:text-base font-semibold transition-colors"
+        >
+          Перейти в блог
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
