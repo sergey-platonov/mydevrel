@@ -3,42 +3,42 @@ import { cases } from '../data/landing';
 ---
 
 <section id="cases" class="bg-[#0e0f17] py-24 lg:py-28 scroll-mt-[70px]">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-16 lg:mb-24">
-      <h2 class="text-white text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-lg mx-auto mb-16 lg:mb-24">
+      <h2 class="text-white text-3xl sm:text-4xl font-bold tracking-tight mb-5">
         Кейсы
       </h2>
-      <p class="text-[#d1d5db] text-base sm:text-lg leading-relaxed">
+      <p class="text-[#d1d5db] text-base sm:text-[18px] leading-relaxed">
         Проекты, в которых я выстраивала DevRel с нуля, продвигала AI-продукты и развивала инженерные сообщества.
       </p>
     </div>
 
-    <!-- Staggered Alternating Timeline -->
-    <div class="space-y-10 lg:space-y-14">
+    <!-- Staggered Editorial Timeline -->
+    <div class="space-y-14 lg:space-y-8">
       {
         cases.map((item, index) => (
-          <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="flex">
             <article
               class:list={[
-                'relative rounded-xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 lg:col-span-6 overflow-hidden',
-                index % 2 === 0 ? 'lg:col-start-1' : 'lg:col-start-7',
+                'relative w-full max-w-[470px] pl-14 sm:pl-[86px] pt-9 sm:pt-[52px]',
+                index % 2 === 0 ? 'lg:mr-auto' : 'lg:ml-auto',
               ]}
             >
               <span
                 aria-hidden="true"
-                class="pointer-events-none select-none absolute top-3 right-5 text-6xl sm:text-7xl font-extrabold text-white/15 leading-none"
+                class="pointer-events-none select-none absolute top-0 left-0 text-[96px] sm:text-[136px] font-bold leading-[0.82] tracking-[-0.04em] text-white/[0.18]"
               >
                 {item.num}
               </span>
 
-              <div class="relative z-10 pr-12">
-                <h3 class="text-white text-xl sm:text-2xl font-bold leading-snug mb-3">
+              <div class="relative z-10">
+                <h3 class="text-white text-lg sm:text-[21px] font-bold leading-snug mb-3">
                   {item.title}
                 </h3>
-                <p class="text-[#9ca3af] italic text-sm sm:text-base mb-3 leading-relaxed">
+                <p class="text-[#d1d5db]/90 italic text-sm sm:text-[15px] mb-2 leading-[1.6]">
                   {item.lead}
                 </p>
-                <p class="text-[#d1d5db] text-sm sm:text-base leading-relaxed">
+                <p class="text-[#d1d5db]/85 text-sm sm:text-[15px] leading-[1.65]">
                   {item.body}
                 </p>
               </div>
