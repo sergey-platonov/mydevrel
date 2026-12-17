@@ -1,0 +1,60 @@
+backend:
+  name: github
+  repo: sergey-platonov/mydevrel
+  branch: main
+
+site_url: https://mydevrel.ru
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+media_folder: public/images/blog
+public_folder: /images/blog
+
+collections:
+  - name: blog
+    label: Статьи блога
+    label_singular: Статья
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} ({{pubDate}})"
+    sortable_fields:
+      - pubDate
+      - title
+    fields:
+      - label: Заголовок
+        name: title
+        widget: string
+        required: true
+      - label: Краткое описание (для карточки и соцсетей)
+        name: description
+        widget: text
+        required: true
+      - label: Дата публикации
+        name: pubDate
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        required: true
+      - label: Теги
+        name: tags
+        widget: list
+        required: false
+        default:
+          - DevRel
+        hint: "Например: DevRel, TechPR, Open Source, AI"
+      - label: Черновик (не публиковать на сайте)
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+      - label: Текст статьи
+        name: body
+        widget: markdown
+        required: true
