@@ -13,6 +13,23 @@ import ContactForm from './ContactForm.vue';
       </p>
     </div>
 
+    <!-- Static form schema for Netlify Forms build-time detection (outside Vue hydration) -->
+    <form
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      hidden
+      aria-hidden="true"
+    >
+      <input type="text" name="name" />
+      <input type="text" name="contact" />
+      <input type="text" name="format" />
+      <textarea name="message"></textarea>
+      <input type="text" name="subject" />
+      <input type="text" name="bot-field" />
+    </form>
+
     <ContactForm client:visible />
   </div>
 </section>
