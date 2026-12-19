@@ -71,9 +71,17 @@ export const footerNavLinks: NavLink[] = [
 ];
 
 export const metrics: MetricItem[] = [
-  { title: '15+ лет', subtitle: 'в технологической индустрии' },
-  { title: 'ClickHouse, Яндекс, Сбер', subtitle: 'опыт и ключевые проекты' },
-  { title: 'OTUS', subtitle: 'преподаватель программы DevRel' },
+  // Ряд 1: масштаб и опыт
+  { title: '15+ лет', subtitle: 'опыта в DevRel' },
+  { title: '50+', subtitle: 'запущенных программ для разработчиков' },
+  { title: '500+', subtitle: 'подготовленных и привлечённых спикеров' },
+  // Ряд 2: бизнес-эффект и комьюнити
+  { title: '3 500+', subtitle: 'контрибьюторов и партнёров' },
+  {
+    title: '1000%+',
+    subtitle: 'органический рост базы разработчиков в проектах',
+  },
+  { title: '−45%', subtitle: 'нагрузки на саппорт за счёт сообщества' },
 ];
 
 export const tasks: TaskItem[] = [

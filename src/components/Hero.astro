@@ -56,15 +56,15 @@ import { withBase } from '../utils/url';
     <!-- Horizontal Divider -->
     <div class="h-px bg-white/25 my-12 lg:my-14"></div>
 
-    <!-- 3-Column Metrics Strip -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- 2x3 Metrics Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-8 lg:gap-y-10">
       {
         metrics.map((metric) => (
           <div>
-            <div class="text-white text-2xl font-extrabold leading-snug">
+            <div class="text-white text-2xl sm:text-[28px] font-extrabold leading-tight tracking-tight whitespace-nowrap">
               {metric.title}
             </div>
-            <div class="text-[#9ca3af] text-sm mt-1">
+            <div class="text-[#9ca3af] text-sm leading-snug mt-1.5 max-w-[260px]">
               {metric.subtitle}
             </div>
           </div>
